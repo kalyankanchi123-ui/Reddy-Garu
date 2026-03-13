@@ -429,13 +429,7 @@ z-index:0;
     margin-top: 20px;
 }
 
-.message-signature {
-    font-family: 'Dancing Script', cursive;
-    font-size: 1.6rem;
-    font-weight: 600;
-    margin-top: 40px;
-    color: #ff6b6b;
-}
+
 
 .message-hearts {
     margin-top: 30px;
@@ -459,7 +453,7 @@ z-index:0;
     bottom: 20px;
     right: 30px;
     font-family: 'Dancing Script', cursive;
-    font-size: 1.2rem;
+    font-size: 1.4rem;
     color: #8b3a3a;
     opacity: 0.8;
     text-align: right;

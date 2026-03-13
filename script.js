@@ -1159,9 +1159,9 @@ function startFloatingMemories() { floatingActive = true; }
             '  <button class="letter-close" onclick="closeLetter()">✕</button>' +
             '  <div class="letter-deco-top">🌸 ✨ 🌸</div>' +
             '  <h3 class="letter-heading">Dear Sahithi,</h3>' +
-            '  <p class="letter-body">There are people who walk into your life and just make everything feel a little lighter, a little warmer, a little more beautiful. You are one of those people.</p>' +
-            '  <p class="letter-body">I\'ve watched you carry so much — with grace, with humor, with that signature smile that somehow never lets the weight show. You make it look effortless, but I see the effort. And I want you to know: it matters. <em>You</em> matter.</p>' +
-            '  <p class="letter-body">You deserve every good thing. Every. Single. One.</p>' +
+            '  <p class="letter-body">I\'ve been trying to find the right words to describe what your friendship means to me, and honestly? No message is ever going to be enough.</p>' +
+            '  <p class="letter-body">But in all seriousness, you are one of the greatest people I know. You have this way of making people feel seen, heard, and like everything is going to be okay and you\'ve done that for me more times than I can count. You show up, you listen, you tell me the truth even when I don\'t want to hear it.</p>' +
+            '  <p class="letter-body">I don\'t say it enough, but I am so grateful for you. For your friendship, your patience with my chaos, your ability to make me laugh on my worst days, and just... for being YOU.</p>' +
             '  <div class="letter-closing">' +
             '    With all the love in the world,<br>' +
             '    <span class="letter-sign">— Kalyan Kanchi 💙</span>' +
@@ -1352,12 +1352,15 @@ function startFloatingMemories() { floatingActive = true; }
    🎵 DEDICATED SONGS SECTION
 ═══════════════════════════════════════════ */
 (function () {
-    var totalSlides     = 5;
+    var totalSlides     = 6;
     var currentSlide    = 0;
     var isPlaying       = false;
-    var fadeTimer       = null;
+    var isTransitioning = false;
 
-    var photos = ['Dedicated 1.jpg','Dedicated 2.jpg','Dedicated 3.jpg','Dedicated 4.jpg','Dedicated 5.jpg'];
+    var photos = ['Dedicated 1.jpg','Dedicated 2.jpg','Dedicated 3.jpg','Dedicated 4.jpg','Dedicated 5.jpg','Dedicated 6.jpg'];
+
+    /* Preload all images so navigation is instant */
+    photos.forEach(function (src) { var img = new Image(); img.src = src; });
 
     function getAudio(index) {
         return document.getElementById('dedicateAudio' + (index + 1));
@@ -1374,21 +1377,37 @@ function startFloatingMemories() { floatingActive = true; }
     }
 
     function updateUI() {
+        if (isTransitioning) return;
+        isTransitioning = true;
         var photo = document.getElementById('dedicatePhoto');
         var prev  = document.getElementById('dedicatePrev');
         var next  = document.getElementById('dedicateNext');
         var dots  = document.querySelectorAll('.dedicate-dot');
-        if (prev) prev.disabled = currentSlide === 0;
-        if (next) next.disabled = currentSlide === totalSlides - 1;
+        if (prev) prev.disabled = true;
+        if (next) next.disabled = true;
         dots.forEach(function (d, i) { d.classList.toggle('active', i === currentSlide); });
         if (photo) {
             photo.classList.add('fade-out');
-            if (fadeTimer) clearTimeout(fadeTimer);
-            fadeTimer = setTimeout(function () {
-                photo.src = photos[currentSlide];
-                photo.classList.remove('fade-out');
-                fadeTimer = null;
+            setTimeout(function () {
+                var newImg = new Image();
+                newImg.onload = function () {
+                    photo.src = photos[currentSlide];
+                    photo.classList.remove('fade-out');
+                    isTransitioning = false;
+                    if (prev) prev.disabled = currentSlide === 0;
+                    if (next) next.disabled = currentSlide === totalSlides - 1;
+                };
+                newImg.onerror = function () {
+                    photo.src = photos[currentSlide];
+                    photo.classList.remove('fade-out');
+                    isTransitioning = false;
+                    if (prev) prev.disabled = currentSlide === 0;
+                    if (next) next.disabled = currentSlide === totalSlides - 1;
+                };
+                newImg.src = photos[currentSlide];
             }, 250);
+        } else {
+            isTransitioning = false;
         }
     }
 
